@@ -1,0 +1,11 @@
+<% assistant = item["type"] == "agentMessage" %>
+<article class="conversation-item conversation-item--<%= assistant ? "assistant" : "user" %>" data-item-id="<%= item["id"] %>" data-item-type="<%= item["type"] %>">
+  <header class="conversation-item__header">
+    <span class="conversation-item__mark" aria-hidden="true"><%= assistant ? "C" : "U" %></span>
+    <div>
+      <strong><%= assistant ? "Codex" : "You" %></strong>
+      <span><%= assistant ? "Final answer" : "Task brief" %></span>
+    </div>
+  </header>
+  <div class="prose-output" data-stream-output="true"><%= render_codex_markdown(codex_item_text(item)) %></div>
+</article>

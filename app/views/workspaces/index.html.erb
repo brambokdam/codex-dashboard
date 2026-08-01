@@ -1,0 +1,26 @@
+<%#
+THESIS: A private Codex task is supervised as one continuous working proof, refusing the equal-card dashboard.
+OWN-WORLD: Cool proof paper, carbon rules, cobalt interaction marks, and orange only for pending approval slips.
+STORY: Choose an allowed repository, start a job, follow its proof, and answer consequential requests.
+FIRST VIEWPORT: A narrow job rack sits left of a dominant quiet proof surface; new-job controls live with each repository.
+FORM: Job rack + continuous proof, the selected first-ranked composition from the Working Proof Room direction.
+%>
+<% content_for :title, "Job rack · Codex Dashboard" %>
+
+<div class="dashboard-shell">
+  <%= render "shared/job_rack", workspaces: @workspaces, active_thread: nil %>
+
+  <section class="empty-proof" aria-labelledby="proof-heading">
+    <div class="empty-proof__mark" aria-hidden="true">C›</div>
+    <% if @workspaces.empty? %>
+      <p class="section-label">Rack empty</p>
+      <h1 id="proof-heading">Add the first repository.</h1>
+      <p>Only directories you explicitly add can be selected as Codex workspaces.</p>
+      <%= link_to "Add repository", new_workspace_path, class: "button button--primary" %>
+    <% else %>
+      <p class="section-label">Proof room ready</p>
+      <h1 id="proof-heading">Choose a job or start one from the rack.</h1>
+      <p>The active task will open here as a continuous record of messages, commands, file changes, and decisions.</p>
+    <% end %>
+  </section>
+</div>

@@ -1,0 +1,20 @@
+[Unit]
+Description=Private Codex Dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=codex-dashboard
+Group=codex-dashboard
+WorkingDirectory=/srv/codex-dashboard
+EnvironmentFile=/etc/codex-dashboard.env
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/bin
+ExecStart=/usr/bin/env bundle exec rails server --binding 127.0.0.1 --port 3000
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

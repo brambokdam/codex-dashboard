@@ -1,0 +1,17 @@
+/.bundle
+/.env*
+/.impeccable/.browser-used
+/.impeccable/questions
+/config/master.key
+/coverage
+/log/*
+/node_modules
+/storage/*
+/tmp/*
+!/log/.keep
+!/storage/.keep
+!/tmp/.keep
+!/tmp/pids/.keep
+/public/assets
+/app/assets/builds/*
+!/app/assets/builds/.keep

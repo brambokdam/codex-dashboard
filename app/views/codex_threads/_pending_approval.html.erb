@@ -1,0 +1,13 @@
+<article class="approval-slip" id="approval-<%= approval.id %>" data-request-id="<%= approval.request_id %>">
+  <div class="approval-slip__stamp">Approval required</div>
+  <div class="approval-slip__content">
+    <strong><%= approval_title(approval) %></strong>
+    <% if approval_detail(approval).present? %><code><%= approval_detail(approval) %></code><% end %>
+  </div>
+  <div class="approval-slip__actions">
+    <%= button_to "Approve once", codex_thread_pending_approval_path(approval.codex_thread, approval),
+          method: :patch, params: { decision: "accept" }, class: "button button--approval" %>
+    <%= button_to "Decline", codex_thread_pending_approval_path(approval.codex_thread, approval),
+          method: :patch, params: { decision: "decline" }, class: "button button--secondary" %>
+  </div>
+</article>

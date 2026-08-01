@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-01T17:03:00+02:00",
+  "title": "Design System: Codex Dashboard",
+  "extensions": {
+    "colorMeta": {
+      "proof-paper": { "role": "neutral", "displayName": "Proof Paper", "tonalRamp": ["oklch(18% 0.01 95)", "oklch(28% 0.01 95)", "oklch(40% 0.01 95)", "oklch(54% 0.01 95)", "oklch(67% 0.01 95)", "oklch(79% 0.01 95)", "oklch(89% 0.01 95)", "oklch(96% 0.01 95)"] },
+      "carbon": { "role": "neutral", "displayName": "Carbon Ink", "tonalRamp": ["oklch(15% 0.01 105)", "oklch(27% 0.01 105)", "oklch(40% 0.01 105)", "oklch(53% 0.01 105)", "oklch(66% 0.01 105)", "oklch(78% 0.01 105)", "oklch(88% 0.01 105)", "oklch(95% 0.01 105)"] },
+      "cobalt": { "role": "primary", "displayName": "Grease-pencil Cobalt", "tonalRamp": ["oklch(18% 0.13 265)", "oklch(28% 0.17 265)", "oklch(40% 0.21 265)", "oklch(53% 0.24 265)", "oklch(64% 0.22 265)", "oklch(75% 0.17 265)", "oklch(86% 0.10 265)", "oklch(95% 0.04 265)"] },
+      "approval-orange": { "role": "secondary", "displayName": "Approval Orange", "tonalRamp": ["oklch(18% 0.08 45)", "oklch(29% 0.12 45)", "oklch(42% 0.16 45)", "oklch(56% 0.19 45)", "oklch(68% 0.17 45)", "oklch(79% 0.12 45)", "oklch(88% 0.07 45)", "oklch(95% 0.03 45)"] },
+      "error": { "role": "secondary", "displayName": "Production Error", "tonalRamp": ["oklch(18% 0.07 28)", "oklch(29% 0.11 28)", "oklch(42% 0.15 28)", "oklch(55% 0.17 28)", "oklch(67% 0.14 28)", "oklch(78% 0.10 28)", "oklch(88% 0.06 28)", "oklch(95% 0.03 28)"] },
+      "success": { "role": "secondary", "displayName": "Local Signal", "tonalRamp": ["oklch(18% 0.05 155)", "oklch(29% 0.08 155)", "oklch(42% 0.11 155)", "oklch(55% 0.13 155)", "oklch(67% 0.12 155)", "oklch(78% 0.09 155)", "oklch(88% 0.05 155)", "oklch(95% 0.02 155)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Large empty-state and form-sheet instructions." },
+      "headline": { "displayName": "Current Job", "purpose": "The active task title." },
+      "body": { "displayName": "Proof Prose", "purpose": "Human instructions and agent output." },
+      "label": { "displayName": "Production Label", "purpose": "Small operational annotations." },
+      "control": { "displayName": "Handled Control", "purpose": "Compact buttons and task-ticket copy." },
+      "machine": { "displayName": "Machine Text", "purpose": "Commands, paths, identifiers, and measurements." }
+    },
+    "shadows": [
+      { "name": "handled-slip", "value": "4px 5px 18px rgb(23 24 20 / 14%)", "purpose": "Only unresolved approvals and the sign-in sheet." },
+      { "name": "lifted-tray", "value": "0 -5px 20px rgb(23 24 20 / 8%)", "purpose": "The fixed follow-up composer." }
+    ],
+    "motion": [
+      { "name": "panel-feed-open", "value": "400ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Feeds a new event or approval into the proof." },
+      { "name": "panel-feed-close", "value": "350ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Settles or removes an answered approval." }
+    ],
+    "breakpoints": [
+      { "name": "rack-stack", "value": "900px" },
+      { "name": "compact-proof", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Starts or continues a Codex job.",
+      "html": "<button class=\"ds-btn-primary\">START JOB</button>",
+      "css": ".ds-btn-primary{min-height:2.45rem;padding:.55rem .85rem;color:#fff;background:var(--cobalt,#2f5cff);border:1px solid var(--cobalt-dark,#2043bd);border-radius:2px;font:780 .75rem/1.1 Inter,system-ui,sans-serif;cursor:pointer}.ds-btn-primary:hover{background:var(--cobalt-dark,#2043bd);transform:translateY(-1px)}.ds-btn-primary:focus-visible{outline:3px solid var(--cobalt,#2f5cff);outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Declines or backs out without competing with the primary action.",
+      "html": "<button class=\"ds-btn-secondary\">DECLINE</button>",
+      "css": ".ds-btn-secondary{min-height:2.45rem;padding:.55rem .85rem;color:var(--carbon,#171814);background:var(--proof-white,#fffef8);border:1px solid var(--rule-dark,#94968c);border-radius:2px;font:780 .75rem/1.1 Inter,system-ui,sans-serif;cursor:pointer}.ds-btn-secondary:hover{transform:translateY(-1px)}.ds-btn-secondary:focus-visible{outline:3px solid var(--cobalt,#2f5cff);outline-offset:3px}"
+    },
+    {
+      "name": "Approval Button",
+      "kind": "button",
+      "refersTo": "button-approval",
+      "description": "The warm action reserved for accepting a consequential request.",
+      "html": "<button class=\"ds-btn-approval\">APPROVE ONCE</button>",
+      "css": ".ds-btn-approval{min-height:2.45rem;padding:.55rem .85rem;color:var(--carbon,#171814);background:var(--approval-orange,#ed6a2c);border:1px solid #9c370b;border-radius:2px;font:780 .75rem/1.1 Inter,system-ui,sans-serif;cursor:pointer}.ds-btn-approval:hover{transform:translateY(-1px)}.ds-btn-approval:focus-visible{outline:3px solid var(--cobalt,#2f5cff);outline-offset:3px}"
+    },
+    {
+      "name": "Repository Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Captures an existing absolute server path.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-path\">ABSOLUTE SERVER PATH</label><input class=\"ds-field\" id=\"ds-path\" value=\"/srv/repos/billing-service\">",
+      "css": ".ds-field-label{display:block;margin-bottom:.45rem;color:var(--graphite,#686a62);font:760 .7rem/1.5 Inter,system-ui,sans-serif;letter-spacing:.025em}.ds-field{box-sizing:border-box;width:100%;padding:.65rem .72rem;color:var(--carbon,#171814);background:var(--proof-white,#fffef8);border:1px solid var(--rule-dark,#94968c);border-radius:2px;font:400 .9rem/1.5 Inter,system-ui,sans-serif}.ds-field:focus-visible{outline:3px solid var(--cobalt,#2f5cff);outline-offset:3px}"
+    },
+    {
+      "name": "Running Status",
+      "kind": "chip",
+      "refersTo": "status",
+      "description": "Names a task state without relying on color alone.",
+      "html": "<span class=\"ds-status\">RUNNING</span>",
+      "css": ".ds-status{display:inline-flex;align-items:center;min-height:1.35rem;padding:.12rem .42rem;color:var(--cobalt-dark,#2043bd);background:var(--cobalt-wash,#e7ebff);border:1px solid var(--cobalt,#2f5cff);border-radius:999px;font:800 .7rem/1.5 ui-monospace,monospace;letter-spacing:.035em}"
+    },
+    {
+      "name": "Active Job Ticket",
+      "kind": "nav",
+      "description": "The selected job in the repository rack.",
+      "html": "<a class=\"ds-job-ticket\" href=\"#\"><span>Prepare the Arch Linux release</span><span class=\"ds-job-state\">RUNNING</span></a>",
+      "css": ".ds-job-ticket{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;align-items:center;min-height:2.9rem;padding:.6rem 1.15rem;color:var(--carbon,#171814);background:var(--proof-white,#fffef8);border-top:1px solid var(--rule,#c8c8bd);border-left:4px solid var(--cobalt,#2f5cff);font:640 .75rem/1.5 Inter,system-ui,sans-serif;text-decoration:none}.ds-job-ticket:focus-visible{outline:3px solid var(--cobalt,#2f5cff);outline-offset:3px}.ds-job-state{font:800 .7rem/1.5 ui-monospace,monospace;color:var(--cobalt-dark,#2043bd)}"
+    },
+    {
+      "name": "Approval Slip",
+      "kind": "custom",
+      "description": "Interrupts the proof when the owner must decide.",
+      "html": "<article class=\"ds-approval-slip\"><div class=\"ds-approval-stamp\">APPROVAL REQUIRED</div><div><strong>Install the production service unit</strong><code>/srv/codex-dashboard</code></div></article>",
+      "css": ".ds-approval-slip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center;padding:1rem;color:var(--carbon,#171814);background:var(--approval-wash,#fff0e8);border:2px solid var(--approval-orange,#ed6a2c);box-shadow:4px 5px 18px rgb(23 24 20 / 14%);font-family:Inter,system-ui,sans-serif}.ds-approval-slip>div:last-child{display:grid;gap:.35rem}.ds-approval-slip code{overflow-wrap:anywhere;color:var(--carbon,#171814);font:.72rem/1.5 ui-monospace,monospace}.ds-approval-stamp{max-width:5.5rem;padding:.4rem .5rem;color:var(--carbon,#171814);border:2px solid var(--approval-orange,#ed6a2c);font:850 .7rem/1.15 Inter,system-ui,sans-serif;text-align:center;transform:rotate(-2deg)}"
+    },
+    {
+      "name": "Command Proof Row",
+      "kind": "custom",
+      "description": "Keeps command, exit status, and duration scanable before expandable output.",
+      "html": "<div class=\"ds-command-row\"><code>bin/rails test</code><span>exit 0 · 842ms</span></div><details class=\"ds-command-output\"><summary>Output</summary><pre>17 runs, 0 failures</pre></details>",
+      "css": ".ds-command-row{display:flex;gap:.75rem;align-items:baseline;justify-content:space-between;padding:.5rem .65rem;color:var(--carbon,#171814);background:var(--rack-paper,#e8e7df);border-top:2px solid var(--cobalt,#2f5cff);font:.72rem/1.55 ui-monospace,monospace}.ds-command-row span{color:var(--graphite,#686a62)}.ds-command-output{margin-top:.4rem;color:var(--cobalt-dark,#2043bd);font:720 .75rem/1.5 Inter,system-ui,sans-serif}.ds-command-output summary{cursor:pointer}.ds-command-output pre{max-height:12rem;padding:.75rem .85rem;overflow:auto;color:var(--proof-paper,#f4f3ed);background:var(--carbon,#171814);border-top:2px solid var(--rule-dark,#94968c);font:.72rem/1.55 ui-monospace,monospace;white-space:pre-wrap}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Working Proof Room",
+    "overview": "The interface uses the durable grammar of print-room job control: cool paper, carbon rules, clipped tickets, continuous proof strips, and unmistakable approval stamps. It feels like a place where work is checked and released, not a nostalgic imitation of a print shop. The browser is the owner's supervisory desk; the live Codex process remains the subject.\n\nThe system is compact and information-rich without becoming anxious. Work state is always visible in plain language. One authored motion carries the metaphor: new execution events feed into the active proof strip, while approval slips settle into their final state.",
+    "keyCharacteristics": [
+      "Paper-light surfaces with ink-dark structure.",
+      "Cobalt grease-pencil marks identify navigation and interaction.",
+      "Safety orange is reserved for decisions awaiting the owner.",
+      "Long vertical proof strips hold chronological work without a dashboard-card wall.",
+      "Monospace appears only for machine-authored content."
+    ],
+    "rules": [
+      { "name": "The Pending Ink Rule", "body": "Approval orange never decorates ordinary navigation or completed work; its presence always means the owner must decide something.", "section": "colors" },
+      { "name": "The Machine Text Rule", "body": "Human instructions remain in the body face; only genuinely machine-authored content uses monospace.", "section": "typography" },
+      { "name": "The Flat Until Handled Rule", "body": "A surface gains shadow only when it is waiting to be handled or actively floats over the proof.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the current task and live state legible in the first viewport.",
+      "Do let chronological work form one readable proof strip.",
+      "Do make approvals understandable without relying on color.",
+      "Do preserve visible keyboard focus on every control."
+    ],
+    "donts": [
+      "Don't turn ordinary events into a wall of same-sized cards.",
+      "Don't use orange for generic energy, branding, or hover decoration.",
+      "Don't disguise raw commands or diffs as friendly prose.",
+      "Don't add print-room artifacts without a functional meaning."
+    ]
+  }
+}

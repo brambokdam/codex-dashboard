@@ -1,0 +1,104 @@
+<% content_for :title, "#{@codex_thread.title} · Codex Dashboard" %>
+<% content_for :connection_state, @connection_error.present? ? "Codex disconnected" : "Codex connected" %>
+<% content_for :connection_tone, @connection_error.present? ? "disconnected" : "connected" %>
+
+<div class="thread-shell" data-controller="codex-thread"
+     data-codex-thread-id-value="<%= @codex_thread.id %>">
+  <%= render "shared/job_rack", workspaces: @workspaces, active_thread: @codex_thread %>
+
+  <section class="proof-room" aria-label="Active Codex task">
+    <header class="proof-header">
+      <div>
+        <p class="section-label"><%= @codex_thread.workspace.name %></p>
+        <h1><%= @codex_thread.title %></h1>
+        <dl class="job-meta">
+          <div><dt>Repository</dt><dd><code><%= @codex_thread.workspace.path %></code></dd></div>
+          <div><dt>Started</dt><dd><time datetime="<%= @codex_thread.created_at.iso8601 %>"><%= l(@codex_thread.created_at, format: :short) %></time></dd></div>
+          <div><dt>Thread</dt><dd><code title="Select to copy the full thread ID"><%= @codex_thread.external_id %></code></dd></div>
+        </dl>
+      </div>
+      <div class="proof-header__state">
+        <span class="<%= codex_status_class(@codex_thread.status) %>" data-codex-thread-target="status"><%= codex_status_label(@codex_thread.status) %></span>
+        <% if @codex_thread.active_turn_id.present? %>
+          <%= button_to "Interrupt", interrupt_codex_thread_path(@codex_thread), class: "quiet-action quiet-action--danger" %>
+        <% end %>
+      </div>
+    </header>
+
+    <% if @connection_error.present? %>
+      <div class="connection-error" role="alert">
+        <strong>Codex is not connected.</strong>
+        <span><%= @connection_error %></span>
+      </div>
+    <% end %>
+
+    <section class="continuous-proof" aria-label="Task history">
+      <% Array(@remote_thread["turns"]).each do |turn| %>
+        <% conversation_items = codex_conversation_items(turn) %>
+        <% persisted_items = @trace_items_by_turn.fetch(turn["id"], []).map(&:payload) %>
+        <% trace_items = codex_trace_items(turn, persisted_items:) %>
+        <section class="proof-turn" data-turn-id="<%= turn["id"] %>">
+          <header class="proof-turn__header">
+            <time><%= codex_turn_time(turn) %></time>
+            <span><%= turn["status"].to_s.humanize %></span>
+          </header>
+
+          <% conversation_items.select { |item| item["type"] == "userMessage" }.each do |item| %>
+            <%= render "conversation_item", item: item %>
+          <% end %>
+
+          <% if trace_items.any? %>
+            <details class="work-trace <%= "work-trace--running" if codex_turn_running?(turn) %>" <%= "open" if codex_turn_running?(turn) %>>
+              <summary class="work-trace__summary">
+                <span class="work-trace__pulse" aria-hidden="true"></span>
+                <span class="work-trace__title"><%= codex_turn_running?(turn) ? "Codex is working" : "Work trace" %></span>
+                <span class="work-trace__meta"><%= codex_turn_trace_meta(turn, trace_items:) %></span>
+              </summary>
+              <div class="work-trace__steps">
+                <% trace_items.each_with_index do |item, index| %>
+                  <%= render "thread_item", item: item, sequence: index + 1 %>
+                <% end %>
+              </div>
+            </details>
+          <% end %>
+
+          <% conversation_items.select { |item| item["type"] == "agentMessage" }.each do |item| %>
+            <%= render "conversation_item", item: item %>
+          <% end %>
+        </section>
+      <% end %>
+
+      <div class="approval-stack" data-codex-thread-target="approvals">
+        <%= render partial: "pending_approval", collection: @pending_approvals, as: :approval %>
+      </div>
+
+      <section class="live-proof" data-codex-thread-target="liveTurn" aria-live="polite" aria-relevant="additions text" hidden>
+        <header class="proof-turn__header">
+          <time data-codex-thread-target="liveTime">NOW</time>
+          <span data-codex-thread-target="liveState">Running</span>
+        </header>
+        <details class="work-trace work-trace--running" data-codex-thread-target="trace" open>
+          <summary class="work-trace__summary">
+            <span class="work-trace__pulse" aria-hidden="true"></span>
+            <span class="work-trace__title" data-codex-thread-target="traceTitle">Codex is working</span>
+            <span class="work-trace__meta" data-codex-thread-target="traceMeta">Starting…</span>
+          </summary>
+          <div class="work-trace__steps" data-codex-thread-target="traceItems"></div>
+        </details>
+        <div data-codex-thread-target="answers"></div>
+        <details class="protocol-diagnostics" data-codex-thread-target="diagnostics" hidden>
+          <summary>Protocol details <span data-codex-thread-target="diagnosticCount">0</span></summary>
+          <pre data-codex-thread-target="diagnosticLog"></pre>
+        </details>
+      </section>
+    </section>
+
+    <footer class="proof-composer">
+      <%= form_with url: codex_thread_turns_path(@codex_thread), scope: :turn do |form| %>
+        <%= form.label :prompt, "Send a follow-up", class: "sr-only" %>
+        <%= form.text_area :prompt, rows: 2, required: true, placeholder: "Tell Codex what to do next…" %>
+        <%= form.submit "Send follow-up", class: "button button--primary" %>
+      <% end %>
+    </footer>
+  </section>
+</div>

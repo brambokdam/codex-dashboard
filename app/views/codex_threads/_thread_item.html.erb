@@ -1,0 +1,64 @@
+<article class="proof-event trace-step" id="codex-item-<%= item["id"] %>" data-item-id="<%= item["id"] %>" data-item-type="<%= item["type"] %>">
+  <div class="proof-event__marker" aria-hidden="true"><%= codex_item_mark(item) %></div>
+  <div class="proof-event__body">
+    <header>
+      <strong><%= codex_item_label(item) %></strong>
+      <% unless item["type"] == "commandExecution" %>
+        <% if codex_item_status(item).present? %><span class="event-status"><%= codex_item_status(item) %></span><% end %>
+        <% if item["durationMs"].present? %><span class="event-status"><%= codex_duration(item["durationMs"]) %></span><% end %>
+      <% end %>
+    </header>
+
+    <% if codex_item_detail(item).present? %>
+      <p class="trace-step__detail"><%= codex_item_detail(item) %></p>
+    <% end %>
+
+    <% if codex_item_text(item).present? %>
+      <div class="prose-output"><%= render_codex_markdown(codex_item_text(item)) %></div>
+    <% end %>
+
+    <% if item["type"] == "commandExecution" %>
+      <div class="command-proof-row">
+        <code><%= item["command"] %></code>
+        <div class="event-measure">
+          <% if item["exitCode"] %><span>exit <%= item["exitCode"] %></span><% end %>
+          <% if item["durationMs"] %><span><%= item["durationMs"] %>ms</span><% end %>
+        </div>
+      </div>
+      <% if item["aggregatedOutput"].present? %>
+        <details class="command-output-panel">
+          <summary>Output</summary>
+          <pre class="command-output"><%= item["aggregatedOutput"] %></pre>
+        </details>
+      <% end %>
+    <% elsif item["type"] == "fileChange" %>
+      <ul class="file-change-list">
+        <% Array(item["changes"]).each do |change| %>
+          <li>
+            <div class="file-change-row">
+              <span><%= change["kind"].to_s.humanize.presence || "Changed" %></span>
+              <code><%= change["path"] || change["filePath"] || "Changed file" %></code>
+              <span><%= codex_diff_stats(change["diff"]) %></span>
+            </div>
+            <% if change["diff"].present? %>
+              <details class="raw-event"><summary>View diff</summary><pre><%= change["diff"] %></pre></details>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% elsif item["type"].in?(%w[mcpToolCall dynamicToolCall]) %>
+      <% tool_payload = { arguments: item["arguments"], result: item["result"], error: item["error"] }.compact %>
+      <% if tool_payload.present? %>
+        <details class="raw-event">
+          <summary>Tool details</summary>
+          <pre><%= JSON.pretty_generate(tool_payload) %></pre>
+        </details>
+      <% end %>
+    <% elsif codex_item_text(item).blank? && codex_item_detail(item).blank? %>
+      <details class="raw-event">
+        <summary>Step details</summary>
+        <pre><%= JSON.pretty_generate(item) %></pre>
+      </details>
+    <% end %>
+  </div>
+</article>

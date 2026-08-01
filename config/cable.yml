@@ -1,0 +1,10 @@
+development:
+  adapter: async
+
+test:
+  adapter: test
+
+production:
+  # The dashboard intentionally runs as one Puma process, so broadcasts can
+  # stay in-process alongside the one local codex app-server connection.
+  adapter: async

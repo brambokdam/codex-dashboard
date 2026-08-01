@@ -1,0 +1,15 @@
+<% content_for :title, "Unlock · Codex Dashboard" %>
+<% content_for :body_class, "session-page" %>
+
+<section class="login-sheet">
+  <div class="login-sheet__mark" aria-hidden="true">C›</div>
+  <p class="section-label">Private proof room</p>
+  <h1>Unlock Codex Dashboard</h1>
+  <p>Enter the password configured on this server.</p>
+
+  <%= form_with url: session_path, class: "stacked-form" do |form| %>
+    <%= form.label :password, "Dashboard password" %>
+    <%= form.password_field :password, required: true, autofocus: true, autocomplete: "current-password" %>
+    <%= form.submit "Unlock dashboard", class: "button button--primary" %>
+  <% end %>
+</section>

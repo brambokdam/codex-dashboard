@@ -1,0 +1,26 @@
+<% content_for :title, "Add repository · Codex Dashboard" %>
+
+<section class="form-sheet">
+  <p class="section-label">Workspace allowlist</p>
+  <h1>Add a repository</h1>
+  <p>Use an existing absolute directory on this server. Codex will receive workspace-scoped write access to it.</p>
+
+  <%= form_with model: @workspace, class: "stacked-form" do |form| %>
+    <% if @workspace.errors.any? %>
+      <div class="form-errors" role="alert">
+        <strong>Check the repository details.</strong>
+        <ul><% @workspace.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+      </div>
+    <% end %>
+
+    <%= form.label :name, "Rack name" %>
+    <%= form.text_field :name, required: true, autofocus: true, placeholder: "billing-service" %>
+    <%= form.label :path, "Absolute server path" %>
+    <%= form.text_field :path, required: true, placeholder: "/srv/repos/billing-service" %>
+
+    <div class="form-actions">
+      <%= form.submit "Add repository", class: "button button--primary" %>
+      <%= link_to "Back to rack", root_path, class: "button button--secondary" %>
+    </div>
+  <% end %>
+</section>

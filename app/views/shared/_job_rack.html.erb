@@ -1,0 +1,46 @@
+<aside class="job-rack" aria-label="Workspace and task navigation">
+  <div class="job-rack__heading">
+    <span>Job rack</span>
+    <%= link_to "Add repository", new_workspace_path, class: "text-link" %>
+  </div>
+
+  <div class="job-rack__workspaces">
+    <% workspaces.each do |workspace| %>
+      <section class="workspace-ticket">
+        <div class="workspace-ticket__header">
+          <div>
+            <h2><%= workspace.name %></h2>
+            <p title="<%= workspace.path %>"><%= workspace.path %></p>
+          </div>
+          <%= button_to "Remove", workspace_path(workspace), method: :delete,
+                class: "quiet-action",
+                form: { data: { turbo_confirm: "Remove this repository and its local dashboard records from the rack?" } } %>
+        </div>
+
+        <ol class="task-list">
+          <% workspace.codex_threads.sort_by { |thread| thread.last_event_at || thread.created_at }.reverse_each do |thread| %>
+            <li>
+              <%= link_to codex_thread_path(thread),
+                    class: class_names("task-ticket", "task-ticket--active": local_assigns[:active_thread] == thread),
+                    aria: { current: local_assigns[:active_thread] == thread ? "page" : nil } do %>
+                <span class="task-ticket__title"><%= thread.title %></span>
+                <span class="<%= codex_status_class(thread.status) %>"><%= codex_status_label(thread.status) %></span>
+              <% end %>
+            </li>
+          <% end %>
+        </ol>
+
+        <details class="new-job">
+          <summary>New job</summary>
+          <%= form_with url: workspace_codex_threads_path(workspace), scope: :codex_thread, class: "new-job__form" do |form| %>
+            <%= form.label :prompt, "Task brief" %>
+            <%= form.text_area :prompt, rows: 4, placeholder: "Describe what Codex should do in this repository.", required: true %>
+            <%= form.label :model, "Model override", class: "optional-label" %>
+            <%= form.text_field :model, placeholder: "Use configured default" %>
+            <%= form.submit "Start job", class: "button button--primary" %>
+          <% end %>
+        </details>
+      </section>
+    <% end %>
+  </div>
+</aside>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Codex Dashboard" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Codex Dashboard">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="<%= content_for(:body_class) %>">
+    <header class="site-masthead">
+      <%= link_to root_path, class: "wordmark", aria: { label: "Codex Dashboard home" } do %>
+        <span class="wordmark__mark" aria-hidden="true">C›</span>
+        <span>Codex Dashboard</span>
+      <% end %>
+      <% if dashboard_authenticated? %>
+        <div class="site-masthead__tools">
+          <% signal_tone = content_for(:connection_tone).presence || "standby" %>
+          <span class="local-signal local-signal--<%= signal_tone %>">
+            <span aria-hidden="true"></span><%= content_for(:connection_state).presence || "Codex on demand" %>
+          </span>
+          <%= button_to "Lock", session_path, method: :delete, class: "quiet-action" %>
+        </div>
+      <% end %>
+    </header>
+
+    <% flash.each do |type, message| %>
+      <div class="flash flash--<%= type %>" role="status"><%= message %></div>
+    <% end %>
+
+    <main class="app-frame">
+      <%= yield %>
+    </main>
+  </body>
+</html>
